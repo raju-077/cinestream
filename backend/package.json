@@ -1,4 +1,11 @@
 {
+  "name": "cinestream-backend",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
@@ -6,7 +13,9 @@
     "express": "^5.2.1",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.16.0",
+    "mysql2": "^3.16.0"
+  },
+  "devDependencies": {
     "nodemon": "^3.1.11"
   }
 }
