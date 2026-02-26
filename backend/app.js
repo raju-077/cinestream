@@ -11,7 +11,7 @@ const app = express();
 app.use(helmet());
 app.use(cookie());
 app.use(express.json());
-app.use(express.static("frontend"));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/login.html'));
