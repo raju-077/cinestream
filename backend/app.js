@@ -2,6 +2,7 @@ const express = require("express");
 const helmet = require("helmet");
 const bcrypt = require("bcrypt")
 const cookie = require("cookie-parser");
+const path = require("path");
 const pool = require("./database");
 const  {sendtokens,verifyaccess,verifyrefresh,sendrefreshtoken}  = require("./auth");
 const app = express();
@@ -11,6 +12,10 @@ app.use(helmet());
 app.use(cookie());
 app.use(express.json());
 app.use(express.static("frontend"));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/login.html'));
+});
 
 app.post("/register",async (req,res)=>{
       const {email,password} = req.body;
